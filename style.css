@@ -54,7 +54,7 @@ img { display: block; width: 100%; height: auto; }
 .about .contacts { margin-top: 48px; }
 .project ul { list-style: none; max-width: 560px; margin-bottom: 16px; color: #767676; }
 .course img, .works img, .works video { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-#soon .course { margin-bottom: 40px; }
+#soon .course:not(:has(img)) { margin-bottom: 40px; }
 
 @media (max-width: 640px) {
   .course { grid-template-columns: 1fr; gap: 12px; margin-bottom: 80px; }
