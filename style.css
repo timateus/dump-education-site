@@ -65,3 +65,10 @@ main > section { scroll-margin-top: 80px; }
 h2 { font-size: inherit; font-weight: normal; color: #767676; margin-bottom: 32px; }
 @media (max-width: 640px) { main > section { scroll-margin-top: 140px; } }
 main > section + section { margin-top: 160px; }
+
+/* страница курса */
+.course.single { grid-template-columns: 480px 1fr; max-width: 960px; }
+.course.single img { max-width: 480px; }
+h1 { font-size: inherit; font-weight: normal; }
+.course h1 + p { margin-top: 0.6em; }
+@media (max-width: 960px) { .course.single { grid-template-columns: 1fr; max-width: 480px; } }
