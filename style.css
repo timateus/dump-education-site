@@ -72,3 +72,5 @@ main > section + section { margin-top: 160px; }
 h1 { font-size: inherit; font-weight: normal; }
 .course h1 + p { margin-top: 0.6em; }
 @media (max-width: 960px) { .course.single { grid-template-columns: 1fr; max-width: 480px; } }
+
+.signup { text-decoration: underline; text-underline-offset: 3px; }
