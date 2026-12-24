@@ -136,7 +136,6 @@ L="".join([
  lector("generalov.jpg","Влад Генералов","electronica.rar","Звуковой художник, DIY-электроника: делает звуковые объекты и инструменты.","Ритмы и паттерны"),
  lector("litvinova.jpg","Алиса Литвинова","alisashecks","Театроведка.","Интенсивный курс письма"),
  lector(None,"Жанар Шаки",None,"Менеджерка группы Kezeñ.","Менеджмент музыкальной группы · soon"),
- lector("subota.jpg","Максим Субота","mm_subota","Художник, работает с объектами. Алматы и Бишкек.",""),
 ])
 page("lectors.html","Лекторы","lectors",L)
 page("about.html","О нас","about",'''  <p>Dump Education — лекторий галереи <a href="https://www.instagram.com/101.dump.gallery/">101 Dump Gallery</a> в Алматы. Работаем с осени 2024 года.</p>
