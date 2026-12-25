@@ -1,0 +1,86 @@
+<style>
+.de,.de *{margin: 0; padding: 0; box-sizing: border-box;}
+.de{background: #fff; color: #000;}
+.de{margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.45; padding: 0 20px 20px; -webkit-font-smoothing: antialiased;}
+.de a{color: inherit; text-decoration: none;}
+.de a:hover{text-decoration: underline;}
+.de nav{position: sticky; top: 0; z-index: 1; background: #fff; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 20px 0; margin-bottom: 60px;}
+.de nav a{color: #767676;}
+.de nav a[aria-current]{color: #000;}
+.de img{display: block; width: 100%; height: auto;}
+.de .grey{color: #767676;}
+.de .course{max-width: 760px; margin-bottom: 64px; display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start;}
+.de .course:not(:has(img)){grid-template-columns: 1fr; max-width: 560px;}
+.de .course img{max-width: 280px;}
+.de .course p + p{margin-top: 0.6em;}
+.de .project{margin-bottom: 96px;}
+.de .project p{max-width: 560px; margin-bottom: 12px;}
+.de .works{display: grid; grid-template-columns: repeat(auto-fill, 200px); gap: 20px;}
+.de .works img{aspect-ratio: 3 / 4; object-fit: cover;}
+.de .lectors{display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 64px 20px;}
+.de .lector img,.de .lector .nophoto{width: 72px; height: 72px; object-fit: cover; margin-bottom: 12px;}
+.de .lector .nophoto{background: #f0f0f0;}
+.de .lector p + p{margin-top: 0.6em;}
+.de .about{max-width: 560px;}
+.de .about p + p{margin-top: 1em;}
+.de .about .contacts{margin-top: 48px;}
+.de .project ul{list-style: none; max-width: 560px; margin-bottom: 16px; color: #767676;}
+.de .course img,.de .works img,.de .works video{display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;}
+.de #soon .course:not(:has(img)){margin-bottom: 40px;}
+@media (max-width: 640px){
+.de .course{grid-template-columns: 1fr; gap: 12px; margin-bottom: 80px;}
+}
+html{scroll-behavior: smooth;}
+.de main > section{scroll-margin-top: 80px;}
+.de h2{font-size: inherit; font-weight: normal; color: #767676; margin-bottom: 32px;}
+@media (max-width: 640px){
+.de main > section{scroll-margin-top: 140px;}
+}
+.de main > section + section{margin-top: 160px;}
+.de .course.single{grid-template-columns: 480px 1fr; max-width: 960px;}
+.de .course.single img{max-width: 480px;}
+.de h1{font-size: inherit; font-weight: normal;}
+.de .course h1 + p{margin-top: 0.6em;}
+@media (max-width: 960px){
+.de .course.single{grid-template-columns: 1fr; max-width: 480px;}
+}
+.de .signup{text-decoration: underline; text-underline-offset: 3px;}
+.de .single .signup{display: inline-block; margin-top: 12px; padding: 12px 20px; background: #000; color: #fff; text-decoration: none;}
+.de .single .signup:hover{text-decoration: underline;}
+.de nav{padding-right: 110px;}
+.de nav .back{position: absolute; top: 20px; right: 0; color: #000; white-space: nowrap;}
+@media (max-width: 1000px){
+.de main > section{scroll-margin-top: 130px;}
+}
+@media (max-width: 640px){
+.de nav{padding-right: 0;}
+.de nav .back{position: static; order: 1; margin-left: auto;}
+.de nav::after{content: ""; order: 2; flex-basis: 100%; margin-top: -4px;}
+.de nav a:nth-child(n+3):not(.back){order: 3;}
+.de main > section{scroll-margin-top: 164px;}
+}
+</style>
+<div class="de">
+<nav>
+  <a href="/edu#soon">soon</a>
+  <a href="/edu#new-media">new media</a>
+  <a href="/edu#curatorship">современное искусство</a>
+  <a href="/edu#text-theatre">текст, театр, перформанс, дизайн</a>
+  <a href="/edu/works">работы студентов</a>
+  <a href="/edu/lectors">лекторы</a>
+  <a href="/edu/about" aria-current="page">о нас</a>
+  <a class="back" href="https://dumpgallery.kz/">dump gallery</a>
+</nav>
+<main class="about">
+  <p>Dump Education — лекторий галереи <a href="https://www.instagram.com/101.dump.gallery/">101 Dump Gallery</a> в Алматы. Работаем с осени 2024 года.</p>
+  <p>Курсы, мастер-классы и воркшопы о новых медиа, кураторстве, истории искусств, тексте, театре, перформансе и дизайне. Лекции проходят в галерее на Панфилова 101 и в лектории на Достык 44, часть курсов — онлайн.</p>
+  <p>В 2025 году у нас училось 111 человек. Мы провели шесть курсов и три выставки по их итогам, а выпускники открыли ещё одну галерею в Казахстане.</p>
+  <p class="grey">Команда: Женя Сабитова, Тимофей Носов</p>
+
+  <div class="contacts">
+    <p><a href="https://www.instagram.com/dump_education/">instagram</a></p>
+    <p class="grey">запись на курсы — в direct</p>
+  </div>
+
+</main>
+</div>
