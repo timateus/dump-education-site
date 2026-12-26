@@ -16,7 +16,7 @@ PAGES = {
     "fundraising": 498505903, "history-region": 498508603, "komiks": 498511903, "komiks-2": 498515003,
     "kompoziciya": 498516503, "opencalls": 498520403, "p5js": 498521903, "pismo": 498526203,
     "ritmy-i-patterny": 498533403, "samizdat": 498538603, "strategy": 498541303,
-    "td-course": 498543803, "telo-teatra": 498550603,
+    "td-course": 498543803, "telo-teatra": 498550603, "community-day": 506148203,
 }
 CSS = open("tools/tilda.css").read().strip()
 
