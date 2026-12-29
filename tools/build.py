@@ -44,6 +44,22 @@ def page(fn,title,main_cls,body):
 SLUG={"rp":"ritmy-i-patterny"}
 # short — короткое описание для карточки на главной, полное остаётся на странице курса
 # slug — страница курса, у которого ещё нет постера; signup_text — надпись на кнопке
+# «Сейчас идёт набор» внизу каждой страницы прошедшего курса: страница, название, ведущий, когда
+# набор открылся — добавить строку, закрылся — убрать. Пустой список прячет блок
+OPEN=[
+ ("manifest","Манифест: исследуй себя и свою творческую практику","Жанар Берекетова","старт 20 января 2027 · 5 недель · офлайн в Алматы и онлайн"),
+ ("vyshivka","Вышивка","Аружан Жумабек","13 января — 7 февраля 2027 · по средам и воскресеньям с 15:00"),
+ ("art-prostranstvo","Менеджмент арт-пространства, лекция","Евгения Сабитова","21 января 2027, четверг · 19:00"),
+]
+def open_now():
+    items="".join(f'''  <div>
+    <p><a class="signup" href="{h}.html">{n}</a> — {w}</p>
+    <p class="grey">{m}</p>
+  </div>
+''' for h,n,w,m in OPEN)
+    return f'\n  <section class="now">\n  <h2>сейчас идёт набор</h2>\n{items}  </section>' if OPEN else ""
+
+ARCHIVE=True # курсы до раздела soon прошедшие, у них внизу страницы блок open_now
 def course(name,who,desc,meta,img=None,form=None,short=None,price=None,slug=None,signup_text="записаться на курс"):
     cost=f'\n    <p>{price}</p>' if price else ''
     signup=cost+f'\n    <p><a class="signup" href="{form}">{signup_text}</a></p>' if form else cost
@@ -57,7 +73,7 @@ def course(name,who,desc,meta,img=None,form=None,short=None,price=None,slug=None
     <p>{desc}</p>
     <p class="grey">{meta}</p>{signup}
     </div>
-  </article>''')
+  </article>{open_now() if ARCHIVE else ''}''')
         title=f'<a href="{slug}.html">{name}</a>'
     i=f'\n    <a href="{slug}.html" tabindex="-1" aria-hidden="true"><img src="img/{img}" alt="{name}" loading="lazy"></a>' if img else ''
     return f'''  <article class="course">{i}
@@ -115,6 +131,7 @@ th="".join([
  course("Самиздат + InDesign","Жанар Берекетова","Вёрстка в InDesign, самиздат, эксперименты с переплётами. Участницы напечатали свои публикации и выставили их на print & sale в Dump Gallery.","старт 6 ноября 2025","samizdat.jpg"),
  course("Тело театра","Кеша Башинский","Театр на стыке с перформативными практиками, критической теорией и современным искусством. Театр как историческое наследие, как практика свободы, как способ смотреть на мир.","март 2025 · 9 встреч · по вторникам в 19:00","telo-teatra.jpg"),
 ])
+ARCHIVE=False
 TT={"soon":"soon","new-media":"факультет new media","curatorship":"факультет современного искусства","text-theatre":"факультет текста, театра, перформанса и дизайна"}
 sec=lambda i,b: f'  <section id="{i}">\n  <h2>{TT[i]}</h2>\n{b}  </section>\n'
 community=event("community-day","Dump Education Community Day",[
