@@ -18,7 +18,7 @@ PAGES = {
     "ritmy-i-patterny": 498533403, "samizdat": 498538603, "strategy": 498541303,
     "td-course": 498543803, "telo-teatra": 498550603, "community-day": 506148203,
     # страниц на Тильде ещё нет: создать edu/название и вписать номер
-    "vyshivka": None, "muzykalnyy-menedzhment": None, "idiolect": None,
+    "vyshivka": None, "muzykalnyy-menedzhment": None, "idiolect": None, "art-prostranstvo": None,
 }
 CSS = open("tools/tilda.css").read().strip()
 
