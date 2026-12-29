@@ -18,6 +18,18 @@ nav { position: sticky; top: 0; z-index: 1; background: #fff; display: flex; fle
 nav a { color: #767676; }
 nav a[aria-current] { color: #000; }
 
+/* выпадающий список тем */
+nav details { position: relative; }
+nav summary { color: #767676; cursor: pointer; list-style: none; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary::after { content: " ↓"; }
+nav details[open] summary::after { content: " ↑"; }
+nav summary:hover { text-decoration: underline; }
+nav details[open] summary { color: #000; }
+nav .menu { position: absolute; top: 100%; left: -12px; margin-top: 8px; padding: 6px 0; background: #fff; border: 1px solid #000; white-space: nowrap; }
+nav .menu a { display: block; padding: 8px 12px; }
+
+
 img { display: block; width: 100%; height: auto; }
 
 .grey { color: #767676; }
@@ -63,7 +75,7 @@ img { display: block; width: 100%; height: auto; }
 html { scroll-behavior: smooth; }
 main > section { scroll-margin-top: 80px; }
 h2 { font-size: inherit; font-weight: normal; color: #767676; margin-bottom: 32px; }
-@media (max-width: 640px) { main > section { scroll-margin-top: 140px; } }
+@media (max-width: 640px) { main > section { scroll-margin-top: 104px; } }
 main > section + section { margin-top: 160px; }
 
 /* страница курса */
@@ -76,3 +88,11 @@ h1 { font-size: inherit; font-weight: normal; }
 .signup { text-decoration: underline; text-underline-offset: 3px; }
 .single .signup { display: inline-block; margin-top: 12px; padding: 12px 20px; background: #000; color: #fff; text-decoration: none; }
 .single .signup:hover { text-decoration: underline; }
+
+/* soon в две колонки на компьютере */
+@media (min-width: 1000px) {
+  #soon { display: grid; grid-template-columns: repeat(2, minmax(0, 760px)); gap: 64px 40px; align-items: start; }
+  #soon h2 { grid-column: 1 / -1; margin-bottom: -32px; }
+  #soon .course, #soon .course:not(:has(img)) { margin-bottom: 0; }
+  #soon .course:has(img) { grid-template-columns: min(38%, 280px) 1fr; }
+}

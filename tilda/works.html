@@ -7,6 +7,15 @@
 .de nav{position: sticky; top: 0; z-index: 1; background: #fff; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 20px 0; margin-bottom: 60px;}
 .de nav a{color: #767676;}
 .de nav a[aria-current]{color: #000;}
+.de nav details{position: relative;}
+.de nav summary{color: #767676; cursor: pointer; list-style: none;}
+.de nav summary::-webkit-details-marker{display: none;}
+.de nav summary::after{content: " ↓";}
+.de nav details[open] summary::after{content: " ↑";}
+.de nav summary:hover{text-decoration: underline;}
+.de nav details[open] summary{color: #000;}
+.de nav .menu{position: absolute; top: 100%; left: -12px; margin-top: 8px; padding: 6px 0; background: #fff; border: 1px solid #000; white-space: nowrap;}
+.de nav .menu a{display: block; padding: 8px 12px;}
 .de img{display: block; width: 100%; height: auto;}
 .de .grey{color: #767676;}
 .de .course{max-width: 760px; margin-bottom: 64px; display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start;}
@@ -34,7 +43,7 @@ html{scroll-behavior: smooth;}
 .de main > section{scroll-margin-top: 80px;}
 .de h2{font-size: inherit; font-weight: normal; color: #767676; margin-bottom: 32px;}
 @media (max-width: 640px){
-.de main > section{scroll-margin-top: 140px;}
+.de main > section{scroll-margin-top: 104px;}
 }
 .de main > section + section{margin-top: 160px;}
 .de .course.single{grid-template-columns: 480px 1fr; max-width: 960px;}
@@ -49,23 +58,31 @@ html{scroll-behavior: smooth;}
 .de .single .signup:hover{text-decoration: underline;}
 .de nav{padding-right: 110px;}
 .de nav .back{position: absolute; top: 20px; right: 0; color: #000; white-space: nowrap;}
-@media (max-width: 1000px){
-.de main > section{scroll-margin-top: 130px;}
-}
 @media (max-width: 640px){
 .de nav{padding-right: 0;}
 .de nav .back{position: static; order: 1; margin-left: auto;}
 .de nav::after{content: ""; order: 2; flex-basis: 100%; margin-top: -4px;}
-.de nav a:nth-child(n+3):not(.back){order: 3;}
-.de main > section{scroll-margin-top: 164px;}
+.de nav > a:nth-child(n+3):not(.back){order: 3;}
+.de main > section{scroll-margin-top: 104px;}
+}
+@media (min-width: 1000px){
+.de #soon{display: grid; grid-template-columns: repeat(2, minmax(0, 760px)); gap: 64px 40px; align-items: start;}
+.de #soon h2{grid-column: 1 / -1; margin-bottom: -32px;}
+.de #soon .course,.de #soon .course:not(:has(img)){margin-bottom: 0;}
+.de #soon .course:has(img){grid-template-columns: min(38%, 280px) 1fr;}
 }
 </style>
 <div class="de">
 <nav>
   <a href="/edu#soon">soon</a>
-  <a href="/edu#new-media">new media</a>
-  <a href="/edu#curatorship">современное искусство</a>
-  <a href="/edu#text-theatre">текст, театр, перформанс, дизайн</a>
+  <details>
+    <summary>курсы</summary>
+    <div class="menu">
+    <a href="/edu#new-media">new media</a>
+    <a href="/edu#curatorship">современное искусство</a>
+    <a href="/edu#text-theatre">текст, театр, перформанс, дизайн</a>
+    </div>
+  </details>
   <a href="/edu/works" aria-current="page">работы студентов</a>
   <a href="/edu/lectors">лекторы</a>
   <a href="/edu/about">о нас</a>
@@ -139,3 +156,10 @@ html{scroll-behavior: smooth;}
 
 </main>
 </div>
+<script>
+(function(){
+var m=document.querySelector('nav details');if(!m)return;
+document.addEventListener('click',function(e){if(!e.target.closest('nav summary'))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});
+})();
+</script>

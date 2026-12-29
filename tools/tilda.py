@@ -21,6 +21,7 @@ PAGES = {
     "art-prostranstvo": 515445303,
 }
 CSS = open("tools/tilda.css").read().strip()
+MENU_SCRIPT = open("tools/menu.js").read().strip()
 # только для /edu: ссылки вида /edu#soon на Тильде без этого не докручивают до раздела
 INDEX_SCRIPT = open("tools/tilda-index.js").read().strip()
 
@@ -38,7 +39,7 @@ for name in PAGES:
     main = re.search(r"<main.*</main>", src, re.S)[0]
     nav = nav.replace("</nav>", '  <a class="back" href="https://dumpgallery.kz/">dump gallery</a>\n</nav>')
     with open(f"tilda/{name}.html", "w") as f:
-        f.write(f'<style>\n{CSS}\n</style>\n<div class="de">\n{for_tilda(nav)}\n{for_tilda(main)}\n</div>\n')
+        f.write(f'<style>\n{CSS}\n</style>\n<div class="de">\n{for_tilda(nav)}\n{for_tilda(main)}\n</div>\n<script>\n{MENU_SCRIPT}\n</script>\n')
         if name == "index":
             f.write(f"<script>\n{INDEX_SCRIPT}\n</script>\n")
 

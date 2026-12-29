@@ -10,9 +10,14 @@
 
 <nav>
   <a href="index.html#soon">soon</a>
-  <a href="index.html#new-media">new media</a>
-  <a href="index.html#curatorship">современное искусство</a>
-  <a href="index.html#text-theatre">текст, театр, перформанс, дизайн</a>
+  <details>
+    <summary>курсы</summary>
+    <div class="menu">
+    <a href="index.html#new-media">new media</a>
+    <a href="index.html#curatorship">современное искусство</a>
+    <a href="index.html#text-theatre">текст, театр, перформанс, дизайн</a>
+    </div>
+  </details>
   <a href="works.html">работы студентов</a>
   <a href="lectors.html">лекторы</a>
   <a href="about.html">о нас</a>
@@ -24,11 +29,18 @@
     <h1>Менеджмент арт-пространства, лекция — Евгения Сабитова</h1>
     <p>Евгения Сабитова, основательница Dump Gallery, расскажет о своём опыте: как выстраивать арт-пространства и управлять ими. Речь пойдёт о магазине, галерее, баре и кофейне.</p>
     <p class="grey">21 января 2027, четверг · 19:00 · Dump Gallery, Панфилова 101</p>
-    <p>5 000 ₸</p>
+    <p>5 000 ₸</p>
     <p><a class="signup" href="https://www.instagram.com/dump_education/">записаться в директ</a></p>
     </div>
   </article>
 </main>
 
+<script>
+(function(){
+var m=document.querySelector('nav details');if(!m)return;
+document.addEventListener('click',function(e){if(!e.target.closest('nav summary'))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});
+})();
+</script>
 </body>
 </html>

@@ -1,8 +1,20 @@
-import sys, os
+import re, sys, os
 os.chdir(sys.argv[1])
-NAV=[("index.html#soon","soon"),("index.html#new-media","new media"),("index.html#curatorship","современное искусство"),("index.html#text-theatre","текст, театр, перформанс, дизайн"),("works.html","работы студентов"),("lectors.html","лекторы"),("about.html","о нас")]
+# темы курсов прячутся в меню под одним пунктом «курсы»
+THEMES=[("index.html#new-media","new media"),("index.html#curatorship","современное искусство"),("index.html#text-theatre","текст, театр, перформанс, дизайн")]
+NAV=[("index.html#soon","soon"),("курсы",THEMES),("works.html","работы студентов"),("lectors.html","лекторы"),("about.html","о нас")]
+MENU_JS=open("tools/menu.js").read().strip()
+def link(fn,h,t):
+    href=h[10:] if fn=="index.html" and h.startswith("index.html#") else h
+    cur=' aria-current="page"' if h==fn else ''
+    return f'<a href="{href}"{cur}>{t}</a>'
+def nav_item(fn,a,b):
+    if isinstance(b,str): return "  "+link(fn,a,b)
+    links="\n".join("    "+link(fn,h,t) for h,t in b)
+    return f'  <details>\n    <summary>{a}</summary>\n    <div class="menu">\n{links}\n    </div>\n  </details>'
 def page(fn,title,main_cls,body):
-    nav="\n".join(f'  <a href="{h[10:] if fn=="index.html" and h.startswith("index.html#") else h}"'+(' aria-current="page"' if h==fn else '')+f'>{t}</a>' for h,t in NAV)
+    body=re.sub(r"(?<=\d) (?=000 ₸|₸)","\u00a0",body) # цена не рвётся на две строки
+    nav="\n".join(nav_item(fn,a,b) for a,b in NAV)
     t="Dump Education" if fn=="index.html" else f"{title} — Dump Education"
     open(fn,"w").write(f'''<!DOCTYPE html>
 <html lang="ru">
@@ -22,6 +34,9 @@ def page(fn,title,main_cls,body):
 {body}
 </main>
 
+<script>
+{MENU_JS}
+</script>
 </body>
 </html>
 ''')

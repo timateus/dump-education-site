@@ -10,9 +10,14 @@
 
 <nav>
   <a href="#soon">soon</a>
-  <a href="#new-media">new media</a>
-  <a href="#curatorship">современное искусство</a>
-  <a href="#text-theatre">текст, театр, перформанс, дизайн</a>
+  <details>
+    <summary>курсы</summary>
+    <div class="menu">
+    <a href="#new-media">new media</a>
+    <a href="#curatorship">современное искусство</a>
+    <a href="#text-theatre">текст, театр, перформанс, дизайн</a>
+    </div>
+  </details>
   <a href="works.html">работы студентов</a>
   <a href="lectors.html">лекторы</a>
   <a href="about.html">о нас</a>
@@ -27,7 +32,7 @@
     <p><a href="manifest.html">Манифест: исследуй себя и свою творческую практику</a> — Жанар Берекетова</p>
     <p>Манифест — способ осмысления своей практики, инструмент работы или самостоятельное произведение. На курсе знакомимся с историей манифестов, говорим о культурной среде, институциях и альтернативных стратегиях. Параллельно работаем над личными манифестами, которые к концу курса обретут художественную форму и станут частью выставки. Подготовка не требуется.</p>
     <p class="grey">старт 20 января 2027 · 5 недель · лекции по средам в 19:00, семинары по воскресеньям в 12:00 в галерее · офлайн в Алматы и онлайн</p>
-    <p>80 000 ₸, при оплате до 31 декабря включительно — 60 000 ₸</p>
+    <p>80 000 ₸, при оплате до 31 декабря включительно — 60 000 ₸</p>
     <p><a class="signup" href="https://docs.google.com/forms/d/e/1FAIpQLSd0nUksDXv0mQHsDmnHrC4DB1dQwiYSygzrGINptUWnmx_R0Q/viewform">записаться на курс</a></p>
     </div>
   </article>
@@ -86,7 +91,7 @@
     <p><a href="art-prostranstvo.html">Менеджмент арт-пространства, лекция</a> — Евгения Сабитова</p>
     <p>Евгения Сабитова, основательница Dump Gallery, расскажет о своём опыте: как выстраивать арт-пространства и управлять ими. Речь пойдёт о магазине, галерее, баре и кофейне.</p>
     <p class="grey">21 января 2027, четверг · 19:00 · Dump Gallery, Панфилова 101</p>
-    <p>5 000 ₸</p>
+    <p>5 000 ₸</p>
     <p><a class="signup" href="https://www.instagram.com/dump_education/">записаться в директ</a></p>
     </div>
   </article>
@@ -231,5 +236,12 @@
 
 </main>
 
+<script>
+(function(){
+var m=document.querySelector('nav details');if(!m)return;
+document.addEventListener('click',function(e){if(!e.target.closest('nav summary'))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});
+})();
+</script>
 </body>
 </html>
