@@ -17,6 +17,8 @@ PAGES = {
     "kompoziciya": 498516503, "opencalls": 498520403, "p5js": 498521903, "pismo": 498526203,
     "ritmy-i-patterny": 498533403, "samizdat": 498538603, "strategy": 498541303,
     "td-course": 498543803, "telo-teatra": 498550603, "community-day": 506148203,
+    # страниц на Тильде ещё нет: создать edu/название и вписать номер
+    "vyshivka": None, "muzykalnyy-menedzhment": None, "idiolect": None,
 }
 CSS = open("tools/tilda.css").read().strip()
 
@@ -36,6 +38,6 @@ for name in PAGES:
     with open(f"tilda/{name}.html", "w") as f:
         f.write(f'<style>\n{CSS}\n</style>\n<div class="de">\n{for_tilda(nav)}\n{for_tilda(main)}\n</div>\n')
 
-missing = {f[:-5] for f in os.listdir(".") if f.endswith(".html")} - set(PAGES)
+missing = {f[:-5] for f in os.listdir(".") if f.endswith(".html")} - {n for n, pageid in PAGES.items() if pageid}
 if missing:
     print("Нет страницы на Тильде, создать и вписать номер в PAGES:", ", ".join(sorted(missing)))
