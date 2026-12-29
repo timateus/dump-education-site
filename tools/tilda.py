@@ -17,10 +17,13 @@ PAGES = {
     "kompoziciya": 498516503, "opencalls": 498520403, "p5js": 498521903, "pismo": 498526203,
     "ritmy-i-patterny": 498533403, "samizdat": 498538603, "strategy": 498541303,
     "td-course": 498543803, "telo-teatra": 498550603, "community-day": 506148203,
-    # страниц на Тильде ещё нет: создать edu/название и вписать номер
-    "vyshivka": None, "muzykalnyy-menedzhment": None, "idiolect": None, "art-prostranstvo": None,
+    "vyshivka": 515362303, "muzykalnyy-menedzhment": 515366503, "idiolect": 515368803,
+    "art-prostranstvo": 515445303,
 }
 CSS = open("tools/tilda.css").read().strip()
+MENU_SCRIPT = open("tools/menu.js").read().strip()
+# только для /edu: ссылки вида /edu#soon на Тильде без этого не докручивают до раздела
+INDEX_SCRIPT = open("tools/tilda-index.js").read().strip()
 
 
 def for_tilda(html):
@@ -36,8 +39,10 @@ for name in PAGES:
     main = re.search(r"<main.*</main>", src, re.S)[0]
     nav = nav.replace("</nav>", '  <a class="back" href="https://dumpgallery.kz/">dump gallery</a>\n</nav>')
     with open(f"tilda/{name}.html", "w") as f:
-        f.write(f'<style>\n{CSS}\n</style>\n<div class="de">\n{for_tilda(nav)}\n{for_tilda(main)}\n</div>\n')
+        f.write(f'<style>\n{CSS}\n</style>\n<div class="de">\n{for_tilda(nav)}\n{for_tilda(main)}\n</div>\n<script>\n{MENU_SCRIPT}\n</script>\n')
+        if name == "index":
+            f.write(f"<script>\n{INDEX_SCRIPT}\n</script>\n")
 
-missing = {f[:-5] for f in os.listdir(".") if f.endswith(".html")} - {n for n, pageid in PAGES.items() if pageid}
+missing = {f[:-5] for f in os.listdir(".") if f.endswith(".html")} - set(PAGES)
 if missing:
     print("Нет страницы на Тильде, создать и вписать номер в PAGES:", ", ".join(sorted(missing)))

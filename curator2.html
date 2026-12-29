@@ -10,9 +10,14 @@
 
 <nav>
   <a href="index.html#soon">soon</a>
-  <a href="index.html#new-media">new media</a>
-  <a href="index.html#curatorship">современное искусство</a>
-  <a href="index.html#text-theatre">текст, театр, перформанс, дизайн</a>
+  <details>
+    <summary>архив</summary>
+    <div class="menu">
+    <a href="index.html#new-media">new media</a>
+    <a href="index.html#curatorship">современное искусство</a>
+    <a href="index.html#text-theatre">текст, театр, перформанс, дизайн</a>
+    </div>
+  </details>
   <a href="works.html">работы студентов</a>
   <a href="lectors.html">лекторы</a>
   <a href="about.html">о нас</a>
@@ -27,7 +32,29 @@
     <p class="grey">старт 27 марта 2025 · гибридный формат</p>
     </div>
   </article>
+  <section class="now">
+  <h2>сейчас идёт набор</h2>
+  <div>
+    <p><a class="signup" href="manifest.html">Манифест: исследуй себя и свою творческую практику</a> — Жанар Берекетова</p>
+    <p class="grey">старт 20 января 2027 · 5 недель · офлайн в Алматы и онлайн</p>
+  </div>
+  <div>
+    <p><a class="signup" href="vyshivka.html">Вышивка</a> — Аружан Жумабек</p>
+    <p class="grey">13 января — 7 февраля 2027 · по средам и воскресеньям с 15:00</p>
+  </div>
+  <div>
+    <p><a class="signup" href="art-prostranstvo.html">Менеджмент арт-пространства, лекция</a> — Евгения Сабитова</p>
+    <p class="grey">21 января 2027, четверг · 19:00</p>
+  </div>
+  </section>
 </main>
 
+<script>
+(function(){
+var m=document.querySelector('nav details');if(!m)return;
+document.addEventListener('click',function(e){if(!e.target.closest('nav summary'))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});
+})();
+</script>
 </body>
 </html>

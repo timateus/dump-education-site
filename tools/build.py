@@ -1,8 +1,20 @@
-import sys, os
+import re, sys, os
 os.chdir(sys.argv[1])
-NAV=[("index.html#soon","soon"),("index.html#new-media","new media"),("index.html#curatorship","современное искусство"),("index.html#text-theatre","текст, театр, перформанс, дизайн"),("works.html","работы студентов"),("lectors.html","лекторы"),("about.html","о нас")]
+# темы курсов прячутся в меню под одним пунктом «архив»
+THEMES=[("index.html#new-media","new media"),("index.html#curatorship","современное искусство"),("index.html#text-theatre","текст, театр, перформанс, дизайн")]
+NAV=[("index.html#soon","soon"),("архив",THEMES),("works.html","работы студентов"),("lectors.html","лекторы"),("about.html","о нас")]
+MENU_JS=open("tools/menu.js").read().strip()
+def link(fn,h,t):
+    href=h[10:] if fn=="index.html" and h.startswith("index.html#") else h
+    cur=' aria-current="page"' if h==fn else ''
+    return f'<a href="{href}"{cur}>{t}</a>'
+def nav_item(fn,a,b):
+    if isinstance(b,str): return "  "+link(fn,a,b)
+    links="\n".join("    "+link(fn,h,t) for h,t in b)
+    return f'  <details>\n    <summary>{a}</summary>\n    <div class="menu">\n{links}\n    </div>\n  </details>'
 def page(fn,title,main_cls,body):
-    nav="\n".join(f'  <a href="{h[10:] if fn=="index.html" and h.startswith("index.html#") else h}"'+(' aria-current="page"' if h==fn else '')+f'>{t}</a>' for h,t in NAV)
+    body=re.sub(r"(?<=\d) (?=000 ₸|₸)","\u00a0",body) # цена не рвётся на две строки
+    nav="\n".join(nav_item(fn,a,b) for a,b in NAV)
     t="Dump Education" if fn=="index.html" else f"{title} — Dump Education"
     open(fn,"w").write(f'''<!DOCTYPE html>
 <html lang="ru">
@@ -22,6 +34,9 @@ def page(fn,title,main_cls,body):
 {body}
 </main>
 
+<script>
+{MENU_JS}
+</script>
 </body>
 </html>
 ''')
@@ -30,6 +45,22 @@ SLUG={"rp":"ritmy-i-patterny"}
 # short — короткое описание для карточки на главной, полное остаётся на странице курса
 # pay — строка про оплату частями под ценой, after — блок под курсом; оба только на странице курса
 # slug — страница курса, у которого ещё нет постера; signup_text — надпись на кнопке
+# «Сейчас идёт набор» внизу каждой страницы прошедшего курса: страница, название, ведущий, когда
+# набор открылся — добавить строку, закрылся — убрать. Пустой список прячет блок
+OPEN=[
+ ("manifest","Манифест: исследуй себя и свою творческую практику","Жанар Берекетова","старт 20 января 2027 · 5 недель · офлайн в Алматы и онлайн"),
+ ("vyshivka","Вышивка","Аружан Жумабек","13 января — 7 февраля 2027 · по средам и воскресеньям с 15:00"),
+ ("art-prostranstvo","Менеджмент арт-пространства, лекция","Евгения Сабитова","21 января 2027, четверг · 19:00"),
+]
+def open_now():
+    items="".join(f'''  <div>
+    <p><a class="signup" href="{h}.html">{n}</a> — {w}</p>
+    <p class="grey">{m}</p>
+  </div>
+''' for h,n,w,m in OPEN)
+    return f'\n  <section class="now">\n  <h2>сейчас идёт набор</h2>\n{items}  </section>' if OPEN else ""
+
+ARCHIVE=True # курсы до раздела soon прошедшие, у них внизу страницы блок open_now
 def course(name,who,desc,meta,img=None,form=None,short=None,price=None,slug=None,signup_text="записаться на курс",pay=None,after=""):
     cost=f'\n    <p>{price}</p>' if price else ''
     signup=cost+f'\n    <p><a class="signup" href="{form}">{signup_text}</a></p>' if form else cost
@@ -43,7 +74,7 @@ def course(name,who,desc,meta,img=None,form=None,short=None,price=None,slug=None
     <p>{desc}</p>
     <p class="grey">{meta}</p>{signup.replace(cost,cost+f'\n    <p>{pay}</p>',1) if pay else signup}
     </div>
-  </article>{after}''')
+  </article>{after}{open_now() if ARCHIVE else ''}''')
         title=f'<a href="{slug}.html">{name}</a>'
     i=f'\n    <a href="{slug}.html" tabindex="-1" aria-hidden="true"><img src="img/{img}" alt="{name}" loading="lazy"></a>' if img else ''
     return f'''  <article class="course">{i}
@@ -101,6 +132,7 @@ th="".join([
  course("Самиздат + InDesign","Жанар Берекетова","Вёрстка в InDesign, самиздат, эксперименты с переплётами. Участницы напечатали свои публикации и выставили их на print & sale в Dump Gallery.","старт 6 ноября 2025","samizdat.jpg"),
  course("Тело театра","Кеша Башинский","Театр на стыке с перформативными практиками, критической теорией и современным искусством. Театр как историческое наследие, как практика свободы, как способ смотреть на мир.","март 2025 · 9 встреч · по вторникам в 19:00","telo-teatra.jpg"),
 ])
+ARCHIVE=False
 TT={"soon":"soon","new-media":"факультет new media","curatorship":"факультет современного искусства","text-theatre":"факультет текста, театра, перформанса и дизайна"}
 sec=lambda i,b: f'  <section id="{i}">\n  <h2>{TT[i]}</h2>\n{b}  </section>\n'
 community=event("community-day","Dump Education Community Day",[
@@ -133,10 +165,11 @@ page("index.html","","",sec("soon","".join([
  course("Вышивка","Аружан Жумабек","Четыре недели вышиваем руками. Разбираем виды вышивки и тканей, говорим об истории вышивки, об одежде и апсайклинге. Аружан — художница, делает одежду под своим брендом 36.63. После курса, 12–14 февраля, покажем ваши работы на выставке.","13 января — 7 февраля 2027 · по средам и воскресеньям с 15:00 · 8 занятий по 3–4 часа · Dump Gallery, Панфилова 101 · до 10 человек",form=DIRECT,price="Ткани и нитки входят в стоимость",short="Четыре недели вышиваем руками: виды вышивки и тканей, история, одежда и апсайклинг. После курса — выставка ваших работ.",img="vyshivka.jpg",signup_text="записаться в директ"),
  course("Музыкальный менеджмент","","Как вести артиста или группу в Казахстане: позиционирование и аудитория, команда, релиз, пиар и продвижение, концерты. Одно занятие в неделю — лекция, второе — семинар или встреча с экспертами. Для музыкантов и диджеев, организаторов и продюсеров, начинающих менеджеров.","февраль — март 2027 · два раза в неделю · набор ещё не открыт",form=DIRECT,short="Как вести артиста или группу в Казахстане: позиционирование, команда, релиз, продвижение, концерты.",slug="muzykalnyy-menedzhment",signup_text="написать нам"),
  course("[sole] speaker: idiolect","[un]lost in translation","Экспедиция в собственный язык. У каждого есть язык, на котором больше никто не говорит: домашние слова, паузы, привычные обороты, жесты. За шесть недель вы соберёте этот язык, как полевой лингвист, а в конце передадите его другому. Каждая встреча — короткая лекция и мастерская: словарь, фонетика, грамматика, жест, лакуны, ученик. Каждую неделю делаем одну вещь из того, что нашли: коллаж, зин, партитура своего голоса. Уметь рисовать не нужно. Для творческих людей от 20 лет, на стыке искусства, лингвистики и психологии.","февраль — март 2027 · 6 встреч по 2,5–3 часа, раз в неделю · офлайн в Алматы · набор ещё не открыт",form=DIRECT,short="Экспедиция в собственный язык: домашние слова, паузы, привычные обороты, жесты. За шесть недель соберёте его, как полевой лингвист, а в конце передадите другому.",slug="idiolect",signup_text="написать нам"),
+ course("Менеджмент арт-пространства, лекция","Евгения Сабитова","Евгения Сабитова, основательница Dump Gallery, расскажет о своём опыте: как выстраивать арт-пространства и управлять ими. Речь пойдёт о магазине, галерее, баре и кофейне.","21 января 2027, четверг · 19:00 · Dump Gallery, Панфилова 101",form=DIRECT,price="5 000 ₸",slug="art-prostranstvo",signup_text="записаться в директ"),
+ # курсы, у которых ещё нет страницы, всегда ниже
  course("История современного искусства Центральной Азии","Юлия Сорокина","",""),
  course("Практики самоархивации для художников, мастер-класс","","",""),
  course("Как писать о современном искусстве","","",""),
- course("Менеджмент арт-пространства, лекция","Евгения Сабитова","Евгения Сабитова, основательница Dump Gallery, расскажет о своём опыте: как выстраивать арт-пространства и управлять ими. Речь пойдёт о магазине, галерее, баре и кофейне.","21 января 2027, четверг · 19:00 · Dump Gallery, Панфилова 101",form=DIRECT,price="5 000 ₸",slug="art-prostranstvo",signup_text="записаться в директ"),
 ]).replace("    <p></p>\n","").replace("    <p class=\"grey\"></p>\n",""))+sec("new-media",nm)+sec("curatorship",cu)+sec("text-theatre",th))
 
 def project(text,imgs,items=None):

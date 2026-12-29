@@ -10,9 +10,14 @@
 
 <nav>
   <a href="index.html#soon">soon</a>
-  <a href="index.html#new-media">new media</a>
-  <a href="index.html#curatorship">современное искусство</a>
-  <a href="index.html#text-theatre">текст, театр, перформанс, дизайн</a>
+  <details>
+    <summary>архив</summary>
+    <div class="menu">
+    <a href="index.html#new-media">new media</a>
+    <a href="index.html#curatorship">современное искусство</a>
+    <a href="index.html#text-theatre">текст, театр, перформанс, дизайн</a>
+    </div>
+  </details>
   <a href="works.html">работы студентов</a>
   <a href="lectors.html">лекторы</a>
   <a href="about.html">о нас</a>
@@ -29,5 +34,12 @@
   </article>
 </main>
 
+<script>
+(function(){
+var m=document.querySelector('nav details');if(!m)return;
+document.addEventListener('click',function(e){if(!e.target.closest('nav summary'))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});
+})();
+</script>
 </body>
 </html>
