@@ -18,6 +18,7 @@ PAGES = {
     "ritmy-i-patterny": 498533403, "samizdat": 498538603, "strategy": 498541303,
     "td-course": 498543803, "telo-teatra": 498550603, "community-day": 506148203,
     "vyshivka": 515362303, "muzykalnyy-menedzhment": 515366503, "idiolect": 515368803,
+    "chitatelskiy-vorkshop": 517461903,
 }
 CSS = open("tools/tilda.css").read().strip()
 MENU_SCRIPT = open("tools/menu.js").read().strip()
