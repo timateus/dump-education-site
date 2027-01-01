@@ -65,21 +65,24 @@ def course(name,who,desc,meta,img=None,form=None,short=None,price=None,slug=None
     signup=cost+f'\n    <p><a class="signup" href="{form}">{signup_text}</a></p>' if form else cost
     signup+=f'\n    <p>{extra}</p>' if extra else ''
     title=name
+    lead=f'\n    <p class="who">{who}</p>' if who else ''
+    # жёлтым выделены только курсы, куда уже можно записаться
+    is_open=' open' if form and not signup_text.startswith("предварительная") else ''
     if img or slug:
         slug=slug or SLUG.get(img[:-4],img[:-4])
         pic=f'\n    <img src="img/{img}" alt="{name}">' if img else ''
-        page(f"{slug}.html",name,"",f'''  <article class="course single">{pic}
+        page(f"{slug}.html",name,"",f'''  <article class="course single{is_open}">{pic}
     <div>
-    <h1>{name}{(' — '+who) if who else ''}</h1>
+    <h1><span>{name}</span></h1>{lead}
     <p>{desc}</p>
     <p class="grey">{meta}</p>{signup.replace(cost,cost+f'\n    <p>{pay}</p>',1) if pay else signup}
     </div>
   </article>{after}{open_now() if ARCHIVE else ''}''')
         title=f'<a href="{slug}.html">{name}</a>'
     i=f'\n    <a href="{slug}.html" tabindex="-1" aria-hidden="true"><img src="img/{img}" alt="{name}" loading="lazy"></a>' if img else ''
-    return f'''  <article class="course">{i}
+    return f'''  <article class="course{is_open}">{i}
     <div>
-    <p>{title}{(' — '+who) if who else ''}</p>
+    <p class="title">{title}</p>{lead}
     <p>{short or desc}</p>
     <p class="grey">{meta}</p>{signup}
     </div>
@@ -91,17 +94,17 @@ def event(slug,name,text,when,form,short,img):
     pic=f'<img src="img/{img}" alt="{name}" style="aspect-ratio: auto"'
     signup=f'\n    <p><a class="signup" href="{form}">зарегистрироваться</a></p>'
     body="\n".join(f"    <p>{p}</p>" for p in text)
-    page(f"{slug}.html",name,"",f'''  <article class="course single">
+    page(f"{slug}.html",name,"",f'''  <article class="course single open">
     {pic}>
     <div>
-    <h1>{name}</h1>
+    <h1><span>{name}</span></h1>
 {body}{signup}
     </div>
   </article>''')
-    return f'''  <article class="course">
+    return f'''  <article class="course open">
     <a href="{slug}.html" tabindex="-1" aria-hidden="true">{pic} loading="lazy"></a>
     <div>
-    <p><a href="{slug}.html">{name}</a></p>
+    <p class="title"><a href="{slug}.html">{name}</a></p>
     <p>{short}</p>
     <p class="grey">{when}</p>{signup}
     </div>
